@@ -1,10 +1,13 @@
 const links = [
   { label: 'github', href: 'https://github.com/ComplexMonkeys' },
+  { label: 'blog', href: '/blog/' },
   { label: 'media', href: 'https://media.verkko.dev', offline: true },
   { label: 'status', href: 'https://status.verkko.dev', offline: true },
 ];
 
 export const Nav = () => {
+  const onBlog = window.location.pathname.startsWith('/blog');
+
   return (
     <nav className="border-b border-line">
       <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-2">
@@ -29,7 +32,8 @@ export const Nav = () => {
               ) : (
                 <a
                   href={href}
-                  className="hover:text-neutral-50 hover:underline"
+                  aria-current={label === 'blog' && onBlog ? 'page' : undefined}
+                  className="hover:text-neutral-50 hover:underline aria-[current=page]:text-accent"
                 >
                   {label}
                 </a>

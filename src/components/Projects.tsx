@@ -1,11 +1,6 @@
 import { projects } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
-
-const Prompt = ({ command }: { command: string }) => (
-  <p className="text-muted">
-    <span className="text-accent">$</span> {command}
-  </p>
-);
+import { Prompt } from './Prompt';
 
 export const Projects = () => {
   return (

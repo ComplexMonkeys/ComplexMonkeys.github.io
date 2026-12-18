@@ -6,3 +6,69 @@ body {
   @apply bg-base font-mono text-sm text-neutral-300 antialiased;
   margin: 0;
 }
+
+/* pandoc output for blog posts */
+@layer components {
+  .post {
+    @apply leading-7;
+  }
+  .post h2 {
+    @apply mb-3 mt-9 font-medium text-neutral-50 before:text-accent before:content-['##_'];
+  }
+  .post h3 {
+    @apply mb-2 mt-7 font-medium text-neutral-50 before:text-accent before:content-['###_'];
+  }
+  .post p,
+  .post ul,
+  .post ol {
+    @apply mb-4;
+  }
+  .post ul > li {
+    @apply before:text-accent before:content-['-_'];
+  }
+  .post li > p {
+    @apply mb-2;
+  }
+  .post li > p:first-child {
+    @apply inline;
+  }
+  .post ol {
+    @apply list-decimal pl-6 marker:text-accent;
+  }
+  .post a {
+    @apply text-accent underline underline-offset-2 hover:text-neutral-50;
+  }
+  .post strong,
+  .post code {
+    @apply text-neutral-50;
+  }
+  .post pre {
+    @apply my-5 overflow-x-auto rounded-md border border-line bg-surface px-4 py-3 leading-6;
+  }
+  .post math {
+    @apply text-[1.1em] text-neutral-50;
+  }
+  .post math[display='block'] {
+    @apply my-5 overflow-x-auto;
+  }
+  .post blockquote,
+  .post .abstract {
+    @apply mb-6 border-l-2 border-accent pl-4 text-muted;
+  }
+  .post table {
+    @apply my-5;
+  }
+  .post th,
+  .post td {
+    @apply border border-line px-3 py-1 text-left;
+  }
+  .post img {
+    @apply my-5 max-w-full;
+  }
+  .post .footnotes {
+    @apply mt-10 border-t border-line pt-4 text-[13px] text-muted;
+  }
+  .post .footnotes hr {
+    @apply hidden;
+  }
+}

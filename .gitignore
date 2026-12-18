@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# blog posts live in a private repo, cloned here
+posts
 dist
 dist-ssr
 *.local

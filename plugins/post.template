@@ -1,0 +1,6 @@
+$title$
+$date$
+$if(abstract)$
+<div class="abstract">$abstract$</div>
+$endif$
+$body$
