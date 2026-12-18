@@ -1,6 +1,6 @@
 const links = [
-  { label: 'github', href: 'https://github.com/ComplexMonkeys' },
   { label: 'blog', href: '/blog/' },
+  { label: 'github', href: 'https://github.com/ComplexMonkeys' },
   { label: 'media', href: 'https://media.verkko.dev', offline: true },
   { label: 'status', href: 'https://status.verkko.dev', offline: true },
 ];

@@ -1,15 +1,15 @@
 import { Blog } from './components/Blog';
 import { Footer } from './components/Footer';
+import { Home } from './components/Home';
 import { Nav } from './components/Nav';
 import { NotFound } from './components/NotFound';
 import { Post } from './components/Post';
-import { Projects } from './components/Projects';
 
 const page = () => {
   const path = window.location.pathname.replace(/\/+$/, '');
   if (path === '/blog') return <Blog />;
   if (path.startsWith('/blog/')) return <Post slug={path.slice(6)} />;
-  if (path === '') return <Projects />;
+  if (path === '') return <Home />;
   return <NotFound />;
 };
 

@@ -72,3 +72,19 @@ body {
     @apply hidden;
   }
 }
+
+/* tree ~ on the home page, lines drawn with borders so they survive wrapping */
+@layer components {
+  .tree li {
+    @apply relative pl-[3ch];
+  }
+  .tree li::before {
+    @apply absolute left-[0.5ch] top-0 h-[18px] w-[2ch] border-b border-l border-neutral-600 content-[''];
+  }
+  .tree li::after {
+    @apply absolute bottom-0 left-[0.5ch] top-0 border-l border-neutral-600 content-[''];
+  }
+  .tree li:last-child::after {
+    @apply hidden;
+  }
+}

@@ -30,6 +30,12 @@ export const Blog = () => {
       <p className="mt-6 text-muted">
         {posts.length} {posts.length === 1 ? 'post' : 'posts'}
       </p>
+      <a
+        href="/"
+        className="mt-12 inline-block text-muted hover:text-accent hover:underline"
+      >
+        cd ../
+      </a>
     </section>
   );
 };
