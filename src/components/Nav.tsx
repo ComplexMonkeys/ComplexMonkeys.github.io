@@ -1,7 +1,7 @@
 const links = [
   { label: 'github', href: 'https://github.com/ComplexMonkeys' },
-  { label: 'media', href: 'https://media.verkko.dev' },
-  { label: 'status', href: 'https://status.verkko.dev' },
+  { label: 'media', href: 'https://media.verkko.dev', offline: true },
+  { label: 'status', href: 'https://status.verkko.dev', offline: true },
 ];
 
 export const Nav = () => {
@@ -16,11 +16,24 @@ export const Nav = () => {
           />
         </a>
         <ul className="flex gap-5">
-          {links.map(({ label, href }) => (
+          {links.map(({ label, href, offline }) => (
             <li key={label}>
-              <a href={href} className="hover:text-neutral-50 hover:underline">
-                {label}
-              </a>
+              {offline ? (
+                <span
+                  title={`${label} is offline for now`}
+                  className="cursor-default text-muted line-through decoration-line"
+                >
+                  {label}
+                  <span className="sr-only"> (offline)</span>
+                </span>
+              ) : (
+                <a
+                  href={href}
+                  className="hover:text-neutral-50 hover:underline"
+                >
+                  {label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
