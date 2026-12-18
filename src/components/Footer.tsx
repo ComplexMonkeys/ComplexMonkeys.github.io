@@ -1,7 +1,9 @@
 export const Footer = () => {
   return (
-    <footer className="text-center bg-neutral-900 p-2 mt-5">
-      More to come soon...
+    <footer className="mt-16 border-t border-line">
+      <p className="mx-auto max-w-5xl px-6 py-5 text-[13px] text-muted">
+        exit 0 · more to come soon
+      </p>
     </footer>
   );
 };

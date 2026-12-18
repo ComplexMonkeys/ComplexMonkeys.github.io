@@ -4,11 +4,11 @@ import { Projects } from './components/Projects';
 
 export const App = () => {
   return (
-    <div className="flex flex-col justify-between min-h-screen">
-      <div>
-        <Nav />
+    <div className="flex min-h-screen flex-col">
+      <Nav />
+      <main className="flex-grow">
         <Projects />
-      </div>
+      </main>
       <Footer />
     </div>
   );

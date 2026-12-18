@@ -5,39 +5,42 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
-  const { title, image, description, sourceUrl, liveUrl } = project;
+  const { title, slug, type, image, description, sourceUrl, liveUrl } = project;
 
   return (
-    <div className="max-w-sm rounded overflow-hidden shadow-2xl border-neutral-700 border my-4 lg:my-0 mx-4 lg:mx-0">
+    <article className="flex flex-col overflow-hidden rounded-md border border-line bg-surface">
+      <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
+        <h2 className="font-bold text-neutral-50">
+          <span className="text-accent">▸</span> {slug}/
+        </h2>
+        <span className={`text-xs ${liveUrl ? 'text-accent' : 'text-muted'}`}>
+          {liveUrl ? `● live · ${type}` : type}
+        </span>
+      </div>
       <img
-        className="w-full h-max border-b border-neutral-700"
         src={image}
         alt={title}
+        className="aspect-[16/10] w-full object-cover object-top"
       />
-      <div className="px-6 py-4 text-center">
-        <div className="font-bold text-xl mb-2 text-amber-500">{title}</div>
-        <p className="text-white text-base min-h-12">{description}</p>
-        <div
-          className={`mt-4 flex ${
-            liveUrl ? 'justify-between' : 'justify-center'
-          }`}
-        >
-          <a
-            href={sourceUrl}
-            className="bg-blue-500 hover:brightness-75 text-white font-bold py-2 px-4 rounded"
-          >
-            Source Code
-          </a>
+      <div className="flex flex-grow flex-col gap-3 p-3.5">
+        <p className="leading-relaxed text-neutral-400"># {description}</p>
+        <div className="mt-auto flex gap-4">
           {liveUrl && (
             <a
               href={liveUrl}
-              className="bg-green-500 hover:brightness-75 text-white font-bold py-2 px-4 rounded"
+              className="flex min-h-11 items-center text-accent hover:underline"
             >
-              Deployment
+              [ open ]
             </a>
           )}
+          <a
+            href={sourceUrl}
+            className="flex min-h-11 items-center hover:text-neutral-50 hover:underline"
+          >
+            [ source ]
+          </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
