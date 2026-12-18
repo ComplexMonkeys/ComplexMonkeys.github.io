@@ -50,7 +50,7 @@ const ProjectBox = ({
         <p className="text-white text-base min-h-12">{description}</p>
         <div
           className={`mt-4 flex ${
-            deploymentUrl ? "justify-between" : "justify-center"
+            deploymentUrl ? 'justify-between' : 'justify-center'
           }`}
         >
           <a

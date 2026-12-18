@@ -1,5 +1,5 @@
-import { Nav } from "./components/Nav"
-import { Projects } from "./components/Projects"
+import { Nav } from './components/Nav';
+import { Projects } from './components/Projects';
 
 function App() {
   return (
@@ -9,7 +9,7 @@ function App() {
         <Projects />
       </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
