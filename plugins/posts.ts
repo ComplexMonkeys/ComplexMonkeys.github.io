@@ -126,6 +126,7 @@ export const posts = (): Plugin => {
       if (!index || index.type !== 'asset') return;
       const html = String(index.source);
       const pages = [
+        { file: '404.html', title: '404 · verkko.dev', url: '/' },
         { file: 'blog/index.html', title: 'blog · verkko.dev', url: '/blog/' },
         ...rendered.map((p) => ({
           file: `blog/${p.slug}/index.html`,
