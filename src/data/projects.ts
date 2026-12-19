@@ -14,7 +14,7 @@ export const projects: Project[] = [
     type: 'web app',
     description: 'Calculator app for slayer tasks in Old School RuneScape',
     sourceUrl: 'https://github.com/ComplexMonkeys/slayercalc',
-    liveUrl: 'https://slayer.verkko.dev/',
+    liveUrl: 'https://verkko.dev/slayercalc/',
   },
   {
     title: 'vocReplay',
