@@ -6,7 +6,7 @@ const Back = () => (
     href="/blog/"
     className="mt-12 inline-block text-muted hover:text-accent hover:underline"
   >
-    cd ../
+    ls -l
   </a>
 );
 
@@ -16,7 +16,7 @@ export const Post = ({ slug }: { slug: string }) => {
   return (
     <article className="mx-auto w-full max-w-5xl px-6 pt-16">
       <div className="max-w-[72ch]">
-        <Prompt command={`cat ./blog/${slug}.tex`} />
+        <Prompt command={`cat ${slug}.tex`} />
         {post ? (
           <>
             <h1
@@ -32,9 +32,7 @@ export const Post = ({ slug }: { slug: string }) => {
             />
           </>
         ) : (
-          <p className="mt-4">
-            cat: ./blog/{slug}.tex: No such file or directory
-          </p>
+          <p className="mt-4">cat: {slug}.tex: No such file or directory</p>
         )}
         <Back />
       </div>

@@ -5,14 +5,20 @@ const links = [
   { label: 'status', href: 'https://status.verkko.dev', offline: true },
 ];
 
+// directory shown after the logo
+const pagePath = () =>
+  window.location.pathname.startsWith('/blog') ? '/blog' : '';
+
 export const Nav = () => {
   const onBlog = window.location.pathname.startsWith('/blog');
+  const path = pagePath();
 
   return (
     <nav className="border-b border-line">
       <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-2">
         <a href="/" className="text-base font-bold text-neutral-50">
           <span className="text-accent">~/</span>verkko.dev
+          {path && <span className="font-normal text-muted">{path}</span>}
           <span
             aria-hidden="true"
             className="ml-1 inline-block h-[18px] w-[9px] translate-y-[3px] bg-accent motion-safe:animate-blink"

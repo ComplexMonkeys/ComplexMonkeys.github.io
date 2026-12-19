@@ -6,7 +6,7 @@ const kilobytes = (bytes: number) => `${(bytes / 1024).toFixed(1)}k`;
 export const Blog = () => {
   return (
     <section className="mx-auto w-full max-w-5xl px-6 pt-16">
-      <Prompt command="ls -l ./blog" />
+      <Prompt command="ls -l" />
       <table className="mt-4">
         <tbody>
           {posts.map((post) => (
