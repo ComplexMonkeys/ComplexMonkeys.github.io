@@ -24,6 +24,12 @@ export const Cv = () => (
       ) : (
         <p className="mt-4">cat: cv.tex: No such file or directory</p>
       )}
+      <a
+        href="/"
+        className="mt-12 inline-block text-muted hover:text-accent hover:underline print:hidden"
+      >
+        cd ../
+      </a>
     </div>
   </article>
 );
