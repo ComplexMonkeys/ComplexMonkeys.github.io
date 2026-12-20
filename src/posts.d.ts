@@ -8,4 +8,5 @@ declare module 'virtual:posts' {
     html: string;
   }
   export const posts: Post[];
+  export const cv: Post | null;
 }

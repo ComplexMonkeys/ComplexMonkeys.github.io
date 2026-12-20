@@ -1,6 +1,6 @@
 export const Footer = () => {
   return (
-    <footer className="mt-16 border-t border-line">
+    <footer className="mt-16 border-t border-line print:hidden">
       <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-6 gap-y-2 px-6 py-5 text-[13px] text-muted">
         <p>exit 0 · more to come soon</p>
         <p>

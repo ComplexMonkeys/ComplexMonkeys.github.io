@@ -14,19 +14,27 @@ export interface Post {
 }
 
 const postsDir = path.resolve('posts');
+const cvFile = path.join(postsDir, 'cv/cv.tex');
 const template = fileURLToPath(new URL('./post.template', import.meta.url));
 const moduleId = 'virtual:posts';
 const resolvedId = '\0' + moduleId;
 
 // layout-only commands that pandoc skips by design
-const layoutCommands = ['maketitle', 'hypersetup', 'lstset', 'tableofcontents'];
+const layoutCommands = [
+  'maketitle',
+  'hypersetup',
+  'lstset',
+  'tableofcontents',
+  'setcounter',
+  'setlength',
+];
 
 const stripTags = (html: string) => html.replace(/<[^>]*>/g, '');
 
 const escapeAttr = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-// posts come from a separate private repo, so the folder may be missing
+// posts and the cv come from a separate private repo, so the folder may be missing
 // files starting with _ are drafts or templates
 const postFiles = () =>
   existsSync(postsDir)
@@ -35,8 +43,8 @@ const postFiles = () =>
       )
     : [];
 
-const renderPost = (file: string, warn: (msg: string) => void): Post => {
-  const source = path.join(postsDir, file);
+const renderTex = (source: string, warn: (msg: string) => void): Post => {
+  const file = path.basename(source);
   const result = spawnSync(
     'pandoc',
     [
@@ -52,7 +60,7 @@ const renderPost = (file: string, warn: (msg: string) => void): Post => {
   );
   if (result.error) {
     throw new Error(
-      'pandoc not found, install it to build the blog (https://pandoc.org/installing.html)',
+      'pandoc not found, install it to build the blog and cv (https://pandoc.org/installing.html)',
     );
   }
   if (result.status !== 0) {
@@ -81,7 +89,7 @@ const renderPost = (file: string, warn: (msg: string) => void): Post => {
 
 const renderAll = (warn: (msg: string) => void) =>
   postFiles()
-    .map((f) => renderPost(f, warn))
+    .map((f) => renderTex(path.join(postsDir, f), warn))
     .sort((a, b) => b.date.localeCompare(a.date));
 
 // sets the page title and preview tags for a static copy of index.html
@@ -105,8 +113,11 @@ export const posts = (): Plugin => {
     },
     load(id) {
       if (id !== resolvedId) return;
-      rendered = renderAll((msg) => this.warn(msg));
-      return `export const posts = ${JSON.stringify(rendered)};`;
+      const warn = (msg: string) => this.warn(msg);
+      rendered = renderAll(warn);
+      const cv = existsSync(cvFile) ? renderTex(cvFile, warn) : null;
+      return `export const posts = ${JSON.stringify(rendered)};
+export const cv = ${JSON.stringify(cv)};`;
     },
     configureServer(server) {
       server.watcher.add(postsDir);
@@ -127,6 +138,7 @@ export const posts = (): Plugin => {
       const html = String(index.source);
       const pages = [
         { file: '404.html', title: '404 · verkko.dev', url: '/' },
+        { file: 'cv/index.html', title: 'cv · verkko.dev', url: '/cv/' },
         { file: 'blog/index.html', title: 'blog · verkko.dev', url: '/blog/' },
         ...rendered.map((p) => ({
           file: `blog/${p.slug}/index.html`,

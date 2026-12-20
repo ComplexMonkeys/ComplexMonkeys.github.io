@@ -1,4 +1,4 @@
-import { posts } from 'virtual:posts';
+import { cv, posts } from 'virtual:posts';
 import { projects } from '../data/projects';
 import { Prompt } from './Prompt';
 
@@ -113,10 +113,20 @@ export const Home = () => {
                 )}
               </ul>
             </li>
+            {cv && (
+              <li>
+                <a
+                  href="/cv/"
+                  className={`block py-1 text-neutral-50 hover:text-accent ${link}`}
+                >
+                  cv.tex
+                </a>
+              </li>
+            )}
           </ul>
           <p className="mt-5 text-muted">
             {plural(directories, 'directory', 'directories')},{' '}
-            {plural(posts.length, 'file', 'files')}
+            {plural(posts.length + (cv ? 1 : 0), 'file', 'files')}
           </p>
         </div>
       </div>

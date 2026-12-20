@@ -73,6 +73,63 @@ body {
   }
 }
 
+/* cv page, same pandoc output with entry lines and skill lists */
+@layer components {
+  .cv h3 {
+    @apply mb-0 mt-5 before:content-none;
+  }
+  .cv h3 + p {
+    @apply mb-2 text-muted;
+  }
+  .cv em {
+    @apply not-italic;
+  }
+  .cv ul > li {
+    @apply pl-[2ch] -indent-[2ch];
+  }
+  .cv dl {
+    @apply grid grid-cols-[auto_1fr] gap-x-6;
+  }
+  .cv dt {
+    @apply text-neutral-50;
+  }
+  .cv dd p {
+    @apply mb-0;
+  }
+}
+
+/* plain black on white when the cv is printed or saved as pdf */
+@media print {
+  @page {
+    margin: 15mm;
+  }
+  body {
+    @apply bg-white text-[8.5pt];
+  }
+  article,
+  article *,
+  article *::before {
+    color: #000 !important;
+  }
+  .cv {
+    @apply leading-snug;
+  }
+  .cv h2 {
+    @apply mb-1 mt-3 border-b border-neutral-400 font-bold before:content-none;
+  }
+  .cv h3 {
+    @apply mt-2 font-bold;
+  }
+  .cv p,
+  .cv ul {
+    @apply mb-1;
+  }
+  .cv h2,
+  .cv h3 {
+    break-after: avoid;
+  }
+}
+
 /* tree ~ on the home page, lines drawn with borders so they survive wrapping */
 @layer components {
   .tree li {

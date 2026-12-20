@@ -1,5 +1,6 @@
 const links = [
   { label: 'blog', href: '/blog/' },
+  { label: 'cv', href: '/cv/' },
   { label: 'github', href: 'https://github.com/ComplexMonkeys' },
   { label: 'media', href: 'https://media.verkko.dev', offline: true },
   { label: 'status', href: 'https://status.verkko.dev', offline: true },
@@ -7,14 +8,13 @@ const links = [
 
 // directory shown after the logo
 const pagePath = () =>
-  window.location.pathname.startsWith('/blog') ? '/blog' : '';
+  window.location.pathname.match(/^\/(blog|cv)(?=\/|$)/)?.[0] ?? '';
 
 export const Nav = () => {
-  const onBlog = window.location.pathname.startsWith('/blog');
   const path = pagePath();
 
   return (
-    <nav className="border-b border-line">
+    <nav className="border-b border-line print:hidden">
       <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-2">
         <a href="/" className="text-base font-bold text-neutral-50">
           <span className="text-accent">~/</span>verkko.dev
@@ -38,7 +38,7 @@ export const Nav = () => {
               ) : (
                 <a
                   href={href}
-                  aria-current={label === 'blog' && onBlog ? 'page' : undefined}
+                  aria-current={path === `/${label}` ? 'page' : undefined}
                   className="hover:text-neutral-50 hover:underline aria-[current=page]:text-accent"
                 >
                   {label}
