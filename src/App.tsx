@@ -17,7 +17,7 @@ const page = () => {
 
 export const App = () => {
   return (
-    <div className="flex min-h-screen flex-col print:block print:min-h-0">
+    <div className="relative flex min-h-screen flex-col print:block print:min-h-0">
       <Nav />
       <main className="flex-grow">{page()}</main>
       <Footer />

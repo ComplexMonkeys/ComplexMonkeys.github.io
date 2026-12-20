@@ -9,6 +9,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Chizu',
+    slug: 'chizu',
+    type: 'web app',
+    description: 'Pixel map of Japan that lights up where I have been',
+    sourceUrl: 'https://github.com/ComplexMonkeys/chizu',
+    liveUrl: 'https://verkko.dev/chizu/',
+  },
+  {
     title: 'SlayerCalc',
     slug: 'slayercalc',
     type: 'web app',

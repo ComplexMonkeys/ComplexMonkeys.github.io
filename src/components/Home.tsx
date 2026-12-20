@@ -1,5 +1,6 @@
 import { cv, posts } from 'virtual:posts';
 import { projects } from '../data/projects';
+import { Minimap } from './Minimap';
 import { Prompt } from './Prompt';
 
 const latestPosts = 5;
@@ -130,6 +131,7 @@ export const Home = () => {
           </p>
         </div>
       </div>
+      <Minimap />
     </section>
   );
 };
