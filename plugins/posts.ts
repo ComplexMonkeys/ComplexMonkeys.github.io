@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -27,6 +27,7 @@ const layoutCommands = [
   'tableofcontents',
   'setcounter',
   'setlength',
+  'centering',
 ];
 
 const stripTags = (html: string) => html.replace(/<[^>]*>/g, '');
@@ -87,6 +88,30 @@ const renderTex = (source: string, warn: (msg: string) => void): Post => {
   };
 };
 
+// photos can carry the place they were taken in their metadata
+const photoMetadata = /Exif\0\0|eXIf|EXIF|ns\.adobe\.com\/xap/;
+
+// turns the images in the html into imports, so vite serves and bundles them
+const withImages = (json: string) => {
+  const imports: string[] = [];
+  const code = json.replace(
+    /(<img src=\\")(?!https?:)([^"\\]+)/g,
+    (_, tag: string, src: string) => {
+      const file = path.join(postsDir, decodeURI(src));
+      if (!existsSync(file)) throw new Error(`image not found: posts/${src}`);
+      if (photoMetadata.test(readFileSync(file, 'latin1'))) {
+        throw new Error(
+          `posts/${src} has photo metadata, remove it with: mogrify -auto-orient -strip posts/${src}`,
+        );
+      }
+      const name = `image${imports.length}`;
+      imports.push(`import ${name} from ${JSON.stringify(`${file}?url`)};`);
+      return `${tag}" + ${name} + "`;
+    },
+  );
+  return { imports: imports.join('\n'), code };
+};
+
 const renderAll = (warn: (msg: string) => void) =>
   postFiles()
     .map((f) => renderTex(path.join(postsDir, f), warn))
@@ -122,7 +147,9 @@ export const posts = (): Plugin => {
       const warn = (msg: string) => this.warn(msg);
       rendered = renderAll(warn);
       const cv = existsSync(cvFile) ? renderTex(cvFile, warn) : null;
-      return `export const posts = ${JSON.stringify(rendered)};
+      const { imports, code } = withImages(JSON.stringify(rendered));
+      return `${imports}
+export const posts = ${code};
 export const cv = ${JSON.stringify(cv)};`;
     },
     configureServer(server) {

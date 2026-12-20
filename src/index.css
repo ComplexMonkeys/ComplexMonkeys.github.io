@@ -63,7 +63,17 @@ body {
     @apply border border-line px-3 py-1 text-left;
   }
   .post img {
-    @apply my-5 max-w-full;
+    @apply my-5 h-auto max-w-full;
+  }
+  .post figure {
+    @apply my-7;
+  }
+  .post figure p,
+  .post figure img {
+    @apply m-0;
+  }
+  .post figcaption {
+    @apply mt-2 text-[13px] leading-5 text-muted;
   }
   .post .footnotes {
     @apply mt-10 border-t border-line pt-4 text-[13px] text-muted;
