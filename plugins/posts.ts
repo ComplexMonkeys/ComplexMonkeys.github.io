@@ -92,6 +92,12 @@ const renderAll = (warn: (msg: string) => void) =>
     .map((f) => renderTex(path.join(postsDir, f), warn))
     .sort((a, b) => b.date.localeCompare(a.date));
 
+const withNoindex = (html: string) =>
+  html.replace(
+    '</head>',
+    '  <meta name="robots" content="noindex" />\n  </head>',
+  );
+
 // sets the page title and preview tags for a static copy of index.html
 const withMeta = (html: string, title: string, url: string) => {
   const t = escapeAttr(title);
@@ -136,9 +142,19 @@ export const cv = ${JSON.stringify(cv)};`;
       const index = bundle['index.html'];
       if (!index || index.type !== 'asset') return;
       const html = String(index.source);
-      const pages = [
+      const pages: {
+        file: string;
+        title: string;
+        url: string;
+        noindex?: boolean;
+      }[] = [
         { file: '404.html', title: '404 · verkko.dev', url: '/' },
-        { file: 'cv/index.html', title: 'cv · verkko.dev', url: '/cv/' },
+        {
+          file: 'cv/index.html',
+          title: 'cv · verkko.dev',
+          url: '/cv/',
+          noindex: true,
+        },
         { file: 'blog/index.html', title: 'blog · verkko.dev', url: '/blog/' },
         ...rendered.map((p) => ({
           file: `blog/${p.slug}/index.html`,
@@ -147,10 +163,15 @@ export const cv = ${JSON.stringify(cv)};`;
         })),
       ];
       for (const page of pages) {
+        const source = withMeta(
+          html,
+          page.title,
+          `https://verkko.dev${page.url}`,
+        );
         this.emitFile({
           type: 'asset',
           fileName: page.file,
-          source: withMeta(html, page.title, `https://verkko.dev${page.url}`),
+          source: page.noindex ? withNoindex(source) : source,
         });
       }
     },
