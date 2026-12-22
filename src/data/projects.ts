@@ -9,6 +9,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Shiori',
+    slug: 'shiori',
+    type: 'web app',
+    description:
+      'list of every book I have finished, added from the command line',
+    sourceUrl: 'https://github.com/ComplexMonkeys/shiori',
+    liveUrl: 'https://verkko.dev/shiori/',
+  },
+  {
     title: 'Chizu',
     slug: 'chizu',
     type: 'web app',
