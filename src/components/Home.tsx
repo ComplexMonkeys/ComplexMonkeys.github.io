@@ -54,9 +54,11 @@ export const Home = () => {
                       className="flex flex-wrap gap-x-3 py-1 md:grid md:gap-x-4"
                       style={{ gridTemplateColumns: projectColumns }}
                     >
-                      <span className="text-neutral-50">{p.slug}/</span>
+                      <span className="whitespace-nowrap text-neutral-50">
+                        {p.slug}/
+                      </span>
                       <span
-                        className={p.liveUrl ? 'text-accent' : 'text-muted'}
+                        className={`whitespace-nowrap ${p.liveUrl ? 'text-accent' : 'text-muted'}`}
                       >
                         {status(p.liveUrl, p.type)}
                       </span>
