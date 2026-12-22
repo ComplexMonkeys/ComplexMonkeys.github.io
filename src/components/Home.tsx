@@ -17,6 +17,13 @@ const width = (values: string[]) =>
 
 const link = 'hover:underline';
 
+// home page lines start lowercase; a leading acronym stays, reword that title instead
+const lowerFirst = (html: string) =>
+  html.replace(
+    /^((?:<[^>]*>)*)(\p{Lu})(?!\p{Lu})/u,
+    (_, tags, letter) => tags + letter.toLowerCase(),
+  );
+
 export const Home = () => {
   const shown = posts.slice(0, latestPosts);
   const directories = 2 + projects.length;
@@ -97,7 +104,9 @@ export const Home = () => {
                       <span className="text-muted">{p.date}</span>
                       <span
                         className="basis-full text-muted"
-                        dangerouslySetInnerHTML={{ __html: `# ${p.title}` }}
+                        dangerouslySetInnerHTML={{
+                          __html: `# ${lowerFirst(p.title)}`,
+                        }}
                       />
                     </div>
                   </li>
